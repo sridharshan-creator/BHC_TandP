@@ -1,3 +1,4 @@
 backend/credentials/token.json 
 backend/credentials/oauth_client.json 
 frontend/node_modules/ 
+frontend/dist/
