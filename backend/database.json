@@ -1,0 +1,383 @@
+{
+  "staff": [
+    {
+      "id": "joel",
+      "name": "Mr. Joel John N.",
+      "designation": "Deanery Head / Assistant Placement Officer",
+      "role": "superadmin",
+      "username": "ijacksparrowoffcial@gmail.com",
+      "password": "admin123",
+      "status": "Active",
+      "email": "ijacksparrowoffcial@gmail.com"
+    },
+    {
+      "id": "rayan",
+      "name": "Mr. M. Rayan Weeber",
+      "designation": "Training & Placement Officer",
+      "role": "admin",
+      "username": "rayan",
+      "password": "admin123",
+      "status": "Active"
+    },
+    {
+      "id": "nancy",
+      "name": "Ms. Nancy Lidiya",
+      "designation": "Assistant Placement Officer",
+      "role": "staff",
+      "username": "nancy",
+      "password": "staff123",
+      "status": "Active"
+    },
+    {
+      "id": "chinnadurai",
+      "name": "Mr. Chinnadurai",
+      "designation": "Assistant Placement Officer",
+      "role": "staff",
+      "username": "chinnadurai",
+      "password": "staff123",
+      "status": "Active"
+    },
+    {
+      "id": "solomon",
+      "name": "Mr. Solomon",
+      "designation": "Assistant Placement Officer",
+      "role": "staff",
+      "username": "solomon",
+      "password": "staff123",
+      "status": "Active"
+    },
+    {
+      "id": "samuel",
+      "name": "Mr. Samuel",
+      "designation": "Assistant Placement Officer",
+      "role": "staff",
+      "username": "samuel",
+      "password": "staff123",
+      "status": "Active"
+    },
+    {
+      "id": "gokila",
+      "name": "Ms. Gokila",
+      "designation": "Assistant Placement Officer",
+      "role": "staff",
+      "username": "gokila",
+      "password": "staff123",
+      "status": "Active"
+    },
+    {
+      "id": "daniel",
+      "name": "Mr. Daniel",
+      "designation": "Assistant Placement Officer",
+      "role": "staff",
+      "username": "daniel",
+      "password": "staff123",
+      "status": "Active"
+    }
+  ],
+  "students": [
+    {
+      "id": "stu01",
+      "name": "A. Keerthana",
+      "regNo": "21UENG001",
+      "department": "English",
+      "programme": "B.A. English",
+      "year": "III",
+      "email": "keerthana@bhc.edu.in",
+      "mobile": "9000000001",
+      "username": "keerthana",
+      "password": "student123",
+      "supervisor": "nancy",
+      "status": "Active",
+      "joiningDate": "2026-06-15"
+    },
+    {
+      "id": "stu02",
+      "name": "B. Ramesh",
+      "regNo": "21UCOM014",
+      "department": "Commerce",
+      "programme": "B.Com",
+      "year": "II",
+      "email": "ramesh@bhc.edu.in",
+      "mobile": "9000000002",
+      "username": "ramesh",
+      "password": "student123",
+      "supervisor": "joel",
+      "status": "Active",
+      "joiningDate": "2026-06-15"
+    },
+    {
+      "id": "stu03",
+      "name": "C. Divya",
+      "regNo": "21UBCA009",
+      "department": "BCA",
+      "programme": "BCA",
+      "year": "III",
+      "email": "divya@bhc.edu.in",
+      "mobile": "9000000003",
+      "username": "divya",
+      "password": "student123",
+      "supervisor": "daniel",
+      "status": "Active",
+      "joiningDate": "2026-07-01"
+    },
+    {
+      "id": "stu04",
+      "name": "D. Arjun",
+      "regNo": "21UPHY022",
+      "department": "Physics",
+      "programme": "B.Sc. Physics",
+      "year": "II",
+      "email": "arjun@bhc.edu.in",
+      "mobile": "9000000004",
+      "username": "arjun",
+      "password": "student123",
+      "supervisor": "samuel",
+      "status": "Active",
+      "joiningDate": "2026-07-01"
+    }
+  ],
+  "companies": [
+    {
+      "id": "c1",
+      "name": "TCS",
+      "industry": "IT",
+      "location": "Chennai",
+      "website": "tcs.com",
+      "hrName": "Priya Raman",
+      "hrEmail": "priya.raman@tcs.com",
+      "hrPhone": "9876500001",
+      "linkedin": "linkedin.com/tcs",
+      "placementContact": "Priya Raman",
+      "internshipContact": "—",
+      "prevEngagement": "Placement drive – 2025",
+      "lastContact": "2026-08-05",
+      "nextFollowup": "2026-08-28",
+      "status": "Confirmed"
+    },
+    {
+      "id": "c2",
+      "name": "Titan Company",
+      "industry": "Manufacturing",
+      "location": "Hosur",
+      "website": "titan.co.in",
+      "hrName": "S. Kumaran",
+      "hrEmail": "kumaran@titan.co.in",
+      "hrPhone": "9876500002",
+      "linkedin": "linkedin.com/titan",
+      "placementContact": "S. Kumaran",
+      "internshipContact": "—",
+      "prevEngagement": "Campus talk – 2025",
+      "lastContact": "2026-08-11",
+      "nextFollowup": "2026-09-02",
+      "status": "Follow-up Required"
+    },
+    {
+      "id": "c3",
+      "name": "Vaagdhara",
+      "industry": "NGO / Social Sector",
+      "location": "Remote",
+      "website": "vaagdhara.org",
+      "hrName": "Meena S.",
+      "hrEmail": "meena@vaagdhara.org",
+      "hrPhone": "9876500003",
+      "linkedin": "—",
+      "placementContact": "—",
+      "internshipContact": "Meena S.",
+      "prevEngagement": "Internship intake – 2026",
+      "lastContact": "2026-08-19",
+      "nextFollowup": "2026-08-25",
+      "status": "Waiting"
+    }
+  ],
+  "followups": [
+    {
+      "id": "f1",
+      "company": "ABC Pvt Ltd",
+      "assignedTo": "nancy",
+      "purpose": "Internship openings",
+      "dueDate": "2026-08-22",
+      "status": "Follow-up Required",
+      "notes": "Awaiting HR confirmation on vacancy count."
+    },
+    {
+      "id": "f2",
+      "company": "XYZ Ltd",
+      "assignedTo": "daniel",
+      "purpose": "Placement drive confirmation",
+      "dueDate": "2026-08-22",
+      "status": "Contacted",
+      "notes": "Drive date to be finalised."
+    }
+  ],
+  "reports": [
+    {
+      "id": "RPT-2026-0001",
+      "report_name": "test monthly report",
+      "reporting_period": "august 2023",
+      "department": "DTP",
+      "submitted_by": "nancy",
+      "submittedById": "nancy",
+      "submittedByName": "Ms. Nancy Lidiya",
+      "status": "Submitted",
+      "notes": "",
+      "file": {
+        "id": "1MCKvQhiAVAluaCqtK-QBI2ZPRnhxiipT",
+        "name": "Report name.pdf",
+        "mimeType": "application/pdf",
+        "webViewLink": "https://drive.google.com/file/d/1MCKvQhiAVAluaCqtK-QBI2ZPRnhxiipT/view?usp=drivesdk"
+      },
+      "fileId": "1MCKvQhiAVAluaCqtK-QBI2ZPRnhxiipT",
+      "fileName": "Report name.pdf",
+      "webViewLink": "https://drive.google.com/file/d/1MCKvQhiAVAluaCqtK-QBI2ZPRnhxiipT/view?usp=drivesdk",
+      "createdAt": "2026-08-28T16:41:51.903090+00:00",
+      "updatedAt": "2026-08-28T16:41:51.903109+00:00"
+    },
+    {
+      "id": "RPT-2026-0002",
+      "report_name": "sample report",
+      "reporting_period": "august 2026",
+      "department": "DTP",
+      "submitted_by": "nancy",
+      "submittedById": "nancy",
+      "submittedByName": "Ms. Nancy Lidiya",
+      "status": "Submitted",
+      "notes": "",
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "reviewComment": "",
+      "file": {
+        "id": "1vjWrgopvvEVzg7G7zBlagZsMJieqW9d8",
+        "name": "nancy_august-2026_Sridharshan_V_Resume.pdf",
+        "mimeType": "application/pdf",
+        "parents": [
+          "1tNXcwllFWSH_mQF_FTnDLZV_4MiWtFDL"
+        ],
+        "webContentLink": "https://drive.google.com/uc?id=1vjWrgopvvEVzg7G7zBlagZsMJieqW9d8&export=download",
+        "webViewLink": "https://drive.google.com/file/d/1vjWrgopvvEVzg7G7zBlagZsMJieqW9d8/view?usp=drivesdk"
+      },
+      "fileId": "1vjWrgopvvEVzg7G7zBlagZsMJieqW9d8",
+      "fileName": "nancy_august-2026_Sridharshan_V_Resume.pdf",
+      "webViewLink": "https://drive.google.com/file/d/1vjWrgopvvEVzg7G7zBlagZsMJieqW9d8/view?usp=drivesdk",
+      "createdAt": "2026-08-29T03:28:49.120439+00:00",
+      "updatedAt": "2026-08-29T03:28:49.120454+00:00"
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "041a27f5-feac-4206-8afb-be77df6c6830",
+      "timestamp": "2026-08-27T17:53:43.055624Z",
+      "action": "LOGIN",
+      "targetType": "USER",
+      "targetId": "joel",
+      "performedBy": "joel",
+      "performedByName": "Mr. Joel John N.",
+      "details": "User logged into the reporting portal"
+    },
+    {
+      "id": "log_2",
+      "timestamp": "2026-08-28T07:22:27.452782",
+      "userId": "joel",
+      "username": "joel",
+      "role": "superadmin",
+      "action": "LOGIN",
+      "targetType": "staff",
+      "targetId": "joel",
+      "details": "User logged in"
+    },
+    {
+      "id": "log_3",
+      "timestamp": "2026-08-28T07:29:20.845995",
+      "userId": "joel",
+      "username": "joel",
+      "role": "superadmin",
+      "action": "LOGIN",
+      "targetType": "staff",
+      "targetId": "joel",
+      "details": "User logged in"
+    },
+    {
+      "id": "cd34539f051932ee",
+      "action": "LOGIN",
+      "performedBy": "joel",
+      "targetType": "staff",
+      "targetId": "joel",
+      "details": "Staff login successful.",
+      "timestamp": "2026-08-28T04:35:21.500357+00:00"
+    },
+    {
+      "id": "0f1929cfe729e232",
+      "action": "LOGIN",
+      "performedBy": "joel",
+      "targetType": "staff",
+      "targetId": "joel",
+      "details": "Staff login successful.",
+      "timestamp": "2026-08-28T04:43:12.710949+00:00"
+    },
+    {
+      "id": "audit_5a928ed2c621e15c",
+      "action": "OTP_LOGIN",
+      "performedBy": "joel",
+      "targetType": "staff",
+      "targetId": "joel",
+      "details": "Staff successfully logged in using OTP.",
+      "timestamp": "2026-08-28T05:31:34.231551+00:00"
+    },
+    {
+      "id": "audit_732dd6dac623a136",
+      "action": "PASSWORD_LOGIN",
+      "performedBy": "nancy",
+      "targetType": "staff",
+      "targetId": "nancy",
+      "details": "Staff successfully logged in using password authentication.",
+      "timestamp": "2026-08-28T16:23:47.517600+00:00"
+    },
+    {
+      "id": "audit_69005805d8f7913c",
+      "action": "PASSWORD_LOGIN",
+      "performedBy": "joel",
+      "targetType": "staff",
+      "targetId": "joel",
+      "details": "Staff successfully logged in using password authentication.",
+      "timestamp": "2026-08-28T16:24:51.045116+00:00"
+    },
+    {
+      "id": "audit_31b2794177a6bf8f",
+      "action": "PASSWORD_LOGIN",
+      "performedBy": "nancy",
+      "targetType": "staff",
+      "targetId": "nancy",
+      "details": "Staff successfully logged in using password authentication.",
+      "timestamp": "2026-08-28T16:27:41.295354+00:00"
+    },
+    {
+      "id": "audit_03c32e15a167e461",
+      "action": "PASSWORD_LOGIN",
+      "performedBy": "nancy",
+      "targetType": "staff",
+      "targetId": "nancy",
+      "details": "Staff successfully logged in using password authentication.",
+      "timestamp": "2026-08-28T16:41:13.403266+00:00"
+    },
+    {
+      "id": "audit_919ee28834249678",
+      "action": "SUBMIT_REPORT",
+      "performedBy": "nancy",
+      "targetType": "report",
+      "targetId": "RPT-2026-0001",
+      "details": "Report submitted by nancy.",
+      "timestamp": "2026-08-28T16:41:51.903148+00:00"
+    },
+    {
+      "id": "audit_715c03c5848da44f",
+      "action": "SUBMIT_REPORT",
+      "performedBy": "nancy",
+      "targetType": "report",
+      "targetId": "RPT-2026-0002",
+      "details": "Report submitted by nancy.",
+      "timestamp": "2026-08-29T03:28:49.120473+00:00"
+    }
+  ],
+  "reportSeq": {
+    "2026": 2
+  }
+}
