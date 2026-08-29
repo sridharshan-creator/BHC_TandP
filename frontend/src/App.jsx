@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
-
+const API_BASE = "https://bhc-tandp.onrender.com";
 function App() {
   const [user, setUser] = useState(null);
   const [page, setPage] = useState("dashboard");
