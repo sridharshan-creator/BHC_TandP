@@ -82,7 +82,7 @@ if frontend_origin:
 CORS(
     app,
     resources={
-        r"/api/*": {
+        r"/api/.*": {
             "origins": allowed_origins,
             "methods": [
                 "GET",
