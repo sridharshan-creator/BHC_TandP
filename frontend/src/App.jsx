@@ -1,6 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
-const API_BASE = "https://bhc-tandp.onrender.com";
+
+/* ============================================================
+   API CONFIG
+============================================================ */
+
+const API_BASE = (
+  import.meta.env.VITE_API_BASE ||
+  "https://bhc-tandp.onrender.com"
+).replace(/\/$/, "");
+
+
+/* ============================================================
+   MAIN APP
+============================================================ */
+
 function App() {
   const [user, setUser] = useState(null);
   const [page, setPage] = useState("dashboard");
@@ -74,10 +88,7 @@ function App() {
 
   useEffect(() => {
     if (user) {
-      if (
-        page === "reports" ||
-        page === "dashboard"
-      ) {
+      if (page === "reports" || page === "dashboard") {
         loadReports();
       }
     }
@@ -110,7 +121,9 @@ function App() {
     const identifier = username.trim();
 
     if (!identifier) {
-      setLoginError("Please enter your email, username, or staff ID.");
+      setLoginError(
+        "Please enter your email, username, or staff ID."
+      );
       return;
     }
 
@@ -187,9 +200,7 @@ function App() {
       // Clear local session even if backend is unavailable.
     }
 
-    sessionStorage.removeItem(
-      "bhc_dtp_user"
-    );
+    sessionStorage.removeItem("bhc_dtp_user");
 
     setUser(null);
     setUsername("");
@@ -218,18 +229,13 @@ function App() {
         endpoint = `${API_BASE}/api/admin/reports`;
       }
 
-      const response = await fetch(
-        endpoint,
-        {
-          method: "GET",
-          credentials: "include",
-        }
-      );
+      const response = await fetch(endpoint, {
+        method: "GET",
+        credentials: "include",
+      });
 
       if (!response.ok) {
-        throw new Error(
-          "Reports endpoint unavailable."
-        );
+        throw new Error("Reports endpoint unavailable.");
       }
 
       const data = await response.json();
@@ -258,9 +264,7 @@ function App() {
 
     if (!file) {
       setUploadSuccess(false);
-      setUploadMessage(
-        "Please select a report file."
-      );
+      setUploadMessage("Please select a report file.");
       return;
     }
 
@@ -270,26 +274,10 @@ function App() {
     const formData = new FormData();
 
     formData.append("file", file);
-
-    formData.append(
-      "report_name",
-      reportName
-    );
-
-    formData.append(
-      "reporting_period",
-      reportingPeriod
-    );
-
-    formData.append(
-      "department",
-      department
-    );
-
-    formData.append(
-      "notes",
-      ""
-    );
+    formData.append("report_name", reportName);
+    formData.append("reporting_period", reportingPeriod);
+    formData.append("department", department);
+    formData.append("notes", "");
 
     try {
       const response = await fetch(
@@ -323,9 +311,7 @@ function App() {
       setFile(null);
 
       const fileInput =
-        document.getElementById(
-          "report-file"
-        );
+        document.getElementById("report-file");
 
       if (fileInput) {
         fileInput.value = "";
@@ -338,6 +324,7 @@ function App() {
       }, 900);
     } catch (error) {
       setUploadSuccess(false);
+
       setUploadMessage(
         error.message === "Failed to fetch"
           ? "Unable to connect to the BHC DTP server. Please make sure Flask is running."
@@ -378,9 +365,7 @@ function App() {
         className={`mobile-overlay ${
           mobileMenu ? "show" : ""
         }`}
-        onClick={() =>
-          setMobileMenu(false)
-        }
+        onClick={() => setMobileMenu(false)}
       />
 
       <Sidebar
@@ -399,9 +384,7 @@ function App() {
         <Topbar
           user={user}
           roleLabel={roleLabel}
-          onMenu={() =>
-            setMobileMenu(true)
-          }
+          onMenu={() => setMobileMenu(true)}
           onLogout={logout}
         />
 
@@ -430,20 +413,12 @@ function App() {
           {page === "submit" && (
             <SubmitReport
               reportName={reportName}
-              reportingPeriod={
-                reportingPeriod
-              }
+              reportingPeriod={reportingPeriod}
               department={department}
               file={file}
-              setReportName={
-                setReportName
-              }
-              setReportingPeriod={
-                setReportingPeriod
-              }
-              setDepartment={
-                setDepartment
-              }
+              setReportName={setReportName}
+              setReportingPeriod={setReportingPeriod}
+              setDepartment={setDepartment}
               setFile={setFile}
               uploading={uploading}
               message={uploadMessage}
@@ -700,7 +675,6 @@ function LoginScreen({
    SIDEBAR
 ============================================================ */
 
-
 function Sidebar({
   page,
   setPage,
@@ -752,9 +726,7 @@ function Sidebar({
   return (
     <aside
       className={`sidebar ${
-        mobileMenu
-          ? "mobile-open"
-          : ""
+        mobileMenu ? "mobile-open" : ""
       }`}
     >
 
@@ -806,12 +778,8 @@ function Sidebar({
           <NavItem
             key={item.id}
             item={item}
-            active={
-              page === item.id
-            }
-            onClick={() =>
-              setPage(item.id)
-            }
+            active={page === item.id}
+            onClick={() => setPage(item.id)}
           />
         ))}
 
@@ -819,20 +787,14 @@ function Sidebar({
           MANAGEMENT
         </div>
 
-        {managementItems.map(
-          (item) => (
-            <NavItem
-              key={item.id}
-              item={item}
-              active={
-                page === item.id
-              }
-              onClick={() =>
-                setPage(item.id)
-              }
-            />
-          )
-        )}
+        {managementItems.map((item) => (
+          <NavItem
+            key={item.id}
+            item={item}
+            active={page === item.id}
+            onClick={() => setPage(item.id)}
+          />
+        ))}
 
         {isSuperAdmin && (
           <>
@@ -846,12 +808,8 @@ function Sidebar({
                 label: "Staff & Users",
                 icon: "♙",
               }}
-              active={
-                page === "staff"
-              }
-              onClick={() =>
-                setPage("staff")
-              }
+              active={page === "staff"}
+              onClick={() => setPage("staff")}
             />
 
             <NavItem
@@ -860,12 +818,8 @@ function Sidebar({
                 label: "Audit Log",
                 icon: "◉",
               }}
-              active={
-                page === "audit"
-              }
-              onClick={() =>
-                setPage("audit")
-              }
+              active={page === "audit"}
+              onClick={() => setPage("audit")}
             />
           </>
         )}
@@ -880,12 +834,8 @@ function Sidebar({
             label: "Settings",
             icon: "⚙",
           }}
-          active={
-            page === "settings"
-          }
-          onClick={() =>
-            setPage("settings")
-          }
+          active={page === "settings"}
+          onClick={() => setPage("settings")}
         />
 
       </nav>
@@ -914,6 +864,10 @@ function Sidebar({
   );
 }
 
+
+/* ============================================================
+   NAV ITEM
+============================================================ */
 
 function NavItem({
   item,
@@ -1031,27 +985,21 @@ function Dashboard({
   reports,
   setPage,
 }) {
-  const reportCount =
-    reports.length;
+  const reportCount = reports.length;
 
-  const pendingCount =
-    reports.filter(
-      (report) =>
-        [
-          "Pending",
-          "Submitted",
-          "Under Review",
-        ].includes(
-          report.status
-        )
-    ).length;
+  const pendingCount = reports.filter(
+    (report) =>
+      [
+        "Pending",
+        "Submitted",
+        "Under Review",
+      ].includes(report.status)
+  ).length;
 
-  const approvedCount =
-    reports.filter(
-      (report) =>
-        report.status ===
-        "Approved"
-    ).length;
+  const approvedCount = reports.filter(
+    (report) =>
+      report.status === "Approved"
+  ).length;
 
   return (
     <>
@@ -1065,10 +1013,7 @@ function Dashboard({
 
           <h1>
             Good day,{" "}
-            {getFirstName(
-              user.name
-            )}
-            .
+            {getFirstName(user.name)}.
           </h1>
 
           <p>
@@ -1080,9 +1025,7 @@ function Dashboard({
 
         <button
           className="primary-button"
-          onClick={() =>
-            setPage("submit")
-          }
+          onClick={() => setPage("submit")}
         >
           <span>＋</span>
           Submit New Report
@@ -1152,36 +1095,28 @@ function Dashboard({
               icon="📄"
               title="Submit a Report"
               description="Upload a departmental report"
-              onClick={() =>
-                setPage("submit")
-              }
+              onClick={() => setPage("submit")}
             />
 
             <QuickAction
               icon="▤"
               title="View Reports"
               description="Browse submitted reports"
-              onClick={() =>
-                setPage("reports")
-              }
+              onClick={() => setPage("reports")}
             />
 
             <QuickAction
               icon="🏢"
               title="Companies"
               description="Placement & internship partners"
-              onClick={() =>
-                setPage("companies")
-              }
+              onClick={() => setPage("companies")}
             />
 
             <QuickAction
               icon="📊"
               title="Analytics"
               description="View portal statistics"
-              onClick={() =>
-                setPage("analytics")
-              }
+              onClick={() => setPage("analytics")}
             />
 
           </div>
@@ -1232,9 +1167,7 @@ function Dashboard({
 
             <StatusRow
               label="Your access"
-              value={formatRole(
-                user.role
-              )}
+              value={formatRole(user.role)}
               ok
             />
 
@@ -1262,9 +1195,7 @@ function Dashboard({
 
           <button
             className="text-button"
-            onClick={() =>
-              setPage("reports")
-            }
+            onClick={() => setPage("reports")}
           >
             View all →
           </button>
@@ -1277,16 +1208,11 @@ function Dashboard({
             title="No reports yet"
             description="Submitted reports will appear here."
             action="Submit your first report"
-            onClick={() =>
-              setPage("submit")
-            }
+            onClick={() => setPage("submit")}
           />
         ) : (
           <ReportList
-            reports={reports.slice(
-              0,
-              5
-            )}
+            reports={reports.slice(0, 5)}
           />
         )}
 
@@ -1296,6 +1222,10 @@ function Dashboard({
 }
 
 
+/* ============================================================
+   STAT CARD
+============================================================ */
+
 function StatCard({
   icon,
   label,
@@ -1304,9 +1234,7 @@ function StatCard({
   type,
 }) {
   return (
-    <div
-      className={`stat-card ${type}`}
-    >
+    <div className={`stat-card ${type}`}>
 
       <div className="stat-top">
 
@@ -1334,6 +1262,10 @@ function StatCard({
   );
 }
 
+
+/* ============================================================
+   QUICK ACTION
+============================================================ */
 
 function QuickAction({
   icon,
@@ -1371,6 +1303,10 @@ function QuickAction({
   );
 }
 
+
+/* ============================================================
+   STATUS ROW
+============================================================ */
 
 function StatusRow({
   label,
@@ -1422,9 +1358,7 @@ function Reports({
         action={
           <button
             className="primary-button"
-            onClick={() =>
-              setPage("submit")
-            }
+            onClick={() => setPage("submit")}
           >
             ＋ Submit Report
           </button>
@@ -1482,9 +1416,7 @@ function Reports({
             title="No reports found"
             description="There are currently no reports available."
             action="Submit a report"
-            onClick={() =>
-              setPage("submit")
-            }
+            onClick={() => setPage("submit")}
           />
 
         ) : (
@@ -1532,10 +1464,7 @@ function Reports({
                 <tbody>
 
                   {reports.map(
-                    (
-                      report,
-                      index
-                    ) => (
+                    (report, index) => (
 
                       <tr
                         key={
@@ -1627,6 +1556,10 @@ function Reports({
 }
 
 
+/* ============================================================
+   REPORT LIST
+============================================================ */
+
 function ReportList({
   reports,
 }) {
@@ -1634,10 +1567,7 @@ function ReportList({
     <div className="report-list">
 
       {reports.map(
-        (
-          report,
-          index
-        ) => (
+        (report, index) => (
 
           <div
             className="report-list-item"
@@ -1740,9 +1670,7 @@ function SubmitReport({
                   type="text"
                   value={reportName}
                   onChange={(e) =>
-                    setReportName(
-                      e.target.value
-                    )
+                    setReportName(e.target.value)
                   }
                   placeholder="e.g. Monthly Placement Activity Report"
                   required
@@ -1760,9 +1688,7 @@ function SubmitReport({
                 <input
                   id="reporting-period"
                   type="text"
-                  value={
-                    reportingPeriod
-                  }
+                  value={reportingPeriod}
                   onChange={(e) =>
                     setReportingPeriod(
                       e.target.value
@@ -1785,9 +1711,7 @@ function SubmitReport({
                   id="department"
                   value={department}
                   onChange={(e) =>
-                    setDepartment(
-                      e.target.value
-                    )
+                    setDepartment(e.target.value)
                   }
                   required
                 >
@@ -1818,9 +1742,7 @@ function SubmitReport({
             <label
               htmlFor="report-file"
               className={`drop-zone ${
-                file
-                  ? "has-file"
-                  : ""
+                file ? "has-file" : ""
               }`}
             >
 
@@ -1838,9 +1760,7 @@ function SubmitReport({
               />
 
               <div className="upload-icon">
-                {file
-                  ? "✓"
-                  : "↑"}
+                {file ? "✓" : "↑"}
               </div>
 
               {file ? (
@@ -1877,9 +1797,7 @@ function SubmitReport({
               >
 
                 <span>
-                  {success
-                    ? "✓"
-                    : "!"}
+                  {success ? "✓" : "!"}
                 </span>
 
                 <strong>
@@ -1981,8 +1899,7 @@ function StaffManagement() {
     {
       name: "Mr. Joel John N.",
       role: "Super Admin",
-      email:
-        "ijacksparrowoffcial@gmail.com",
+      email: "ijacksparrowoffcial@gmail.com",
       status: "Active",
     },
     {
@@ -2069,9 +1986,7 @@ function StaffManagement() {
               >
 
                 <div className="staff-avatar">
-                  {getInitials(
-                    member.name
-                  )}
+                  {getInitials(member.name)}
                 </div>
 
                 <div className="staff-details">
@@ -2139,9 +2054,7 @@ function StaffManagement() {
                 (member) => (
 
                   <tr
-                    key={
-                      member.name
-                    }
+                    key={member.name}
                   >
 
                     <td>
@@ -2243,6 +2156,10 @@ function PageHeading({
 }
 
 
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+
 function EmptyState({
   icon,
   title,
@@ -2279,6 +2196,10 @@ function EmptyState({
 }
 
 
+/* ============================================================
+   LOADING STATE
+============================================================ */
+
 function LoadingState() {
   return (
     <div className="loading-state">
@@ -2293,6 +2214,10 @@ function LoadingState() {
   );
 }
 
+
+/* ============================================================
+   COMING SOON
+============================================================ */
 
 function ComingSoon({
   title,
@@ -2332,6 +2257,10 @@ function ComingSoon({
 }
 
 
+/* ============================================================
+   REQUIRED
+============================================================ */
+
 function Required() {
   return (
     <span className="required">
@@ -2341,9 +2270,11 @@ function Required() {
 }
 
 
-function getInitials(
-  name = ""
-) {
+/* ============================================================
+   HELPERS
+============================================================ */
+
+function getInitials(name = "") {
   return name
     .replace(
       /^(Mr\.|Ms\.|Mrs\.)\s*/i,
@@ -2353,22 +2284,18 @@ function getInitials(
     .filter(Boolean)
     .slice(0, 2)
     .map(
-      (part) =>
-        part[0]
+      (part) => part[0]
     )
     .join("")
     .toUpperCase();
 }
 
 
-function getFirstName(
-  name = ""
-) {
-  const clean =
-    name.replace(
-      /^(Mr\.|Ms\.|Mrs\.)\s*/i,
-      ""
-    );
+function getFirstName(name = "") {
+  const clean = name.replace(
+    /^(Mr\.|Ms\.|Mrs\.)\s*/i,
+    ""
+  );
 
   return (
     clean.split(" ")[0] ||
@@ -2377,19 +2304,12 @@ function getFirstName(
 }
 
 
-function formatRole(
-  role
-) {
-  if (
-    role ===
-    "superadmin"
-  ) {
+function formatRole(role) {
+  if (role === "superadmin") {
     return "Super Admin";
   }
 
-  if (
-    role === "admin"
-  ) {
+  if (role === "admin") {
     return "Administrator";
   }
 
