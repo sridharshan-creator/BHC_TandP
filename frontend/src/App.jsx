@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
-const API_BASE = "https://bhc-tandp-1.onrender.com/";
+const API_BASE = "https://bhc-tandp-1.onrender.com";
 const API_BASE = "https://bhc-tandp.onrender.com";
 function App() {
   const [user, setUser] = useState(null);
